@@ -1,0 +1,89 @@
+
+// @theme "/usr/share/rofi/themes/android_notification.rasi"
+configuration {
+    /* --- Ajustes de Comportamiento --- */
+    modi: "drun,run";
+    show-icons: true;
+    display-drun: " Program";          /* Icono de lupa para el buscador */
+    drun-display-format: "{icon} {name}";
+    
+    /* --- Ajustes de Iconos --- */
+    icon-theme: "Papirus-Dark";  /* El que acabamos de instalar */
+    terminal: "foot";            /* Tu terminal por defecto */
+}
+
+/* --- Importar Colores (Estilo Catppuccin) --- */
+* {
+    bg-col:  #1e1e2e;           /* base */
+    border-col: #cba6f7;        /* mauve */
+    selected-col: #313244;      /* surface0 */
+    fg-col: #cdd6f4;            /* text */
+    accent-col: #f5c2e7;        /* pink */
+    
+    background-color: @bg-col;
+    text-color: @fg-col;
+    margin: 0;
+    padding: 0;
+}
+
+/* --- Ventana Principal --- */
+window {
+    width: 600px;
+    border: 2px;
+    border-color: @border-col;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+/* --- Contenedor de búsqueda --- */
+inputbar {
+    children: [prompt, entry];
+    background-color: @selected-col;
+    border-radius: 8px;
+    padding: 10px;
+    margin: 0 0 15px 0;
+}
+
+prompt {
+    background-color: transparent;
+    text-color: @accent-col;
+    padding: 0 10px;
+}
+
+entry {
+    background-color: transparent;
+    placeholder: "Buscar aplicaciones...";
+}
+
+/* --- Lista de Resultados --- */
+listview {
+    border: 0;
+    lines: 8;
+    columns: 1;
+    scrollbar: false;
+}
+
+/* --- Cada elemento de la lista --- */
+element {
+    padding: 8px;
+    border-radius: 8px;
+    /* ESTO ES LO QUE HACE QUE SE VEAN LOS ICONOS */
+    children: [ element-icon, element-text ];
+    spacing: 12px;
+}
+
+element-icon {
+    size: 32px; /* Tamaño del icono */
+}
+
+element-text {
+    vertical-align: 0.5;
+}
+
+/* --- Elemento seleccionado --- */
+element selected {
+    background-color: @selected-col;
+    text-color: @accent-col;
+}
+
+@theme "/usr/share/rofi/themes/gruvbox-dark-hard.rasi"

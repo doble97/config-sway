@@ -1,0 +1,225 @@
+@import 'mocha.css';
+
+/* Configuraciones Globales */
+* {
+  font-family: 'Noto Sans Mono', 'Font Awesome 6 Free', 'Font Awesome 6 Brands', monospace;
+  font-size: 13px;
+  border: none;
+  border-radius: 0;
+  min-height: 0;
+  font-weight: bold;
+}
+
+window#waybar {
+  background: rgba(26, 27, 38, 0.85);
+  /* Fondo oscuro semitransparente */
+  color: @text;
+  transition-property: background-color;
+  transition-duration: .5s;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+
+  background-color: shade(@base, 0.9);
+  border: 2px solid alpha(@crust, 0.3);
+}
+
+/* --- Módulos Izquierda --- */
+
+#workspaces {
+  background-color: @surface0;
+  margin: 4px;
+  /* padding: 0 5px; */
+  border-radius: 1rem;
+}
+
+#workspaces button {
+  padding: 0 10px;
+  color: @levander;
+  border-radius: 1rem;
+}
+
+#workspaces button.focused {
+  color: #89b4fa;
+  /* background: rgba(137, 180, 250, 0.2); */
+  /* border-bottom: 2px solid #89b4fa; */
+  background-color: @overlay0;
+}
+
+#workspaces button.active {
+  color: @sky;
+  border-radius: 1rem;
+}
+
+#workspaces button:hover {
+  color: @sapphire;
+  border-radius: 1rem;
+}
+
+#mode,
+#scratchpad {
+  background-color: @surface0;
+  margin: 4px;
+  padding: 0 15px;
+  border-radius: 1rem;
+  color: #cdd6f4;
+}
+
+#window {
+  color: #cdd6f4;
+  margin: 4px;
+}
+
+window#waybar #window {
+  background-color: @surface0;
+  padding: 0 15px;
+  border-radius: 1rem;
+}
+
+window#waybar.empty #window {
+  background-color: transparent;
+  padding: 0;
+  margin: 0;
+}
+
+#mode {
+  background: #f38ba8;
+  /* Color llamativo para el modo de redimensionar */
+  color: #11111b;
+  font-weight: bold;
+}
+
+/* --- Módulos Centro --- */
+
+#clock {
+  /* background: rgba(137, 180, 250, 0.1); */
+  /* color: #89b4fa; */
+  padding: 0 20px;
+  margin: 4px;
+  border-radius: 1rem;
+  font-weight: bold;
+  color: @blue;
+  background-color: @surface0;
+}
+
+/* --- Módulos Derecha --- */
+
+/* Estilo general para los módulos de la derecha para que parezcan cápsulas */
+#idle_inhibitor,
+#pulseaudio,
+#network,
+#power-profiles-daemon,
+#memory,
+#battery,
+#tray,
+#custom-power-computer {
+  padding: 0.5rem 1rem;
+  /* background: rgba(255, 255, 255, 0.05); */
+}
+
+.modules-right {
+  background-color: @surface0;
+  margin: 5px 0;
+  border-radius: 1rem;
+  margin-right: 5px;
+}
+
+.modules-right>widget>* {
+  /* padding: 0 8px; */
+  /* Aumenta el 15px para más separación */
+}
+
+#idle_inhibitor {
+  color: #fab387;
+}
+
+#pulseaudio {
+  color: #f9e2af;
+}
+
+#network {
+  color: #a6e3a1;
+}
+
+#network.disconnected {
+  color: #f38ba8;
+}
+
+#memory {
+  color: #cba6f7;
+}
+
+#battery {
+  color: #94e2d5;
+}
+
+#battery.charging {
+  color: #a6e3a1;
+}
+
+#battery.critical:not(.charging) {
+  background: #f38ba8;
+  color: #ffffff;
+  animation: blink 0.5s steps(5, start) infinite;
+}
+
+/* Botón de Apagado */
+#custom-power-computer {
+  /* background: #f38ba8; */
+  padding: 0 12px;
+  margin-right: 8px;
+  font-weight: bold;
+}
+
+/* Bandeja de sistema */
+#tray {
+  margin-left: 10px;
+}
+
+/* Animación para alertas */
+@keyframes blink {
+  to {
+    background-color: rgba(255, 255, 255, 0);
+    color: #f38ba8;
+  }
+}
+
+/* --- ESTILOS PARA WOFI (MENÚ) --- */
+
+#custom-menu {
+  background-image: url('/usr/share/icons/Papirus/32x32/apps/distributor-logo-madlinux.svg');
+  margin: 5px;
+  /* El mismo de tu Waybar */
+  /* background-color: @surface0; */
+  border-radius: 1rem;
+  font-size: 20px;
+  /* padding: 0 1.4rem 0 1.2rem; */
+}
+
+#outer-box {
+  margin: 10px;
+}
+
+#input {
+  margin: 5px;
+  border: none;
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  padding: 5px 10px;
+}
+
+#entry {
+  padding: 8px;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+#entry:selected {
+  background-color: #89b4fa;
+  /* Azul Fedora */
+}
+
+#text:selected {
+  color: #11111b;
+  /* Texto oscuro sobre fondo azul */
+  font-weight: bold;
+}
